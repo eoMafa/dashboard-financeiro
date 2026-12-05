@@ -2,6 +2,8 @@
 
 Aplicação fullstack de **controle financeiro pessoal**: o usuário faz login e registra receitas e despesas por categoria. O painel mostra o saldo do mês, os gráficos e a lista de transações, com tema claro e escuro.
 
+**🌐 Acesse online:** https://18-190-136-72.sslip.io (crie uma conta para testar)
+
 > Projeto criado para estudar **NestJS**, **Prisma** e **Next.js**, com foco em **segurança**, **validação** e **testes**. Veja o roadmap no fim do README.
 
 ## Telas
@@ -108,6 +110,16 @@ Dados inválidos recebem **400 Bad Request** com a lista de erros, por exemplo:
 }
 ```
 
+## Deploy (AWS)
+
+A aplicação está publicada na **AWS**:
+
+- **EC2** (Ubuntu 24.04, t4g.micro) rodando o backend e o frontend com **PM2**
+- **RDS** (PostgreSQL 16) sem acesso público: só o servidor acessa o banco
+- **Caddy** como proxy reverso com **HTTPS automático**: `/api/*` vai para a API e o resto para o Next.js
+- Variáveis de ambiente (`.env`) só no servidor, fora do Git
+- Migrations aplicadas com `prisma migrate deploy`
+
 ## Como rodar localmente
 
 **Pré-requisitos:** Node.js 20+ e PostgreSQL.
@@ -169,12 +181,13 @@ npx tsc --noEmit    # tipos
 - [x] Calcular os cards a partir dos dados reais
 - [x] Testes unitários dos services (`AuthService` e `UsersService`) e dos DTOs
 - [x] Tema claro corrigido, página de transações e navegação pelo menu lateral
-- [ ] Trocar `amount` de `Float` para `Decimal` (valores monetários)
-- [ ] Tela de cadastro no frontend
+- [x] Trocar `amount` de `Float` para `Decimal` (valores monetários)
+- [x] Tela de cadastro no frontend
 - [ ] Editar e excluir transações
 - [ ] Categorias em português na tela
 - [ ] Testes e2e e GitHub Actions rodando os testes a cada push
-- [ ] Docker Compose e deploy
+- [x] Deploy na AWS (EC2 + RDS) com HTTPS
+- [ ] Docker Compose
 
 ---
 
