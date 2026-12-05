@@ -21,7 +21,7 @@ model Transaction {
   id        String   @id @default(uuid())
 
   title     String
-  amount    Float
+  amount    Decimal @db.Decimal(10, 2)
   type      String
   category  String   @default("Other")
 
