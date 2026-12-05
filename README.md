@@ -4,7 +4,7 @@ Aplicação fullstack de **controle financeiro pessoal**: o usuário faz login e
 
 **🌐 Acesse online:** https://18-190-136-72.sslip.io
 
-> **Conta de demonstração** (já com transações de exemplo): e-mail `demo@example.com` · senha `COLOQUE_A_SENHA`. Ou crie a sua conta pela tela de cadastro.
+> **Conta de demonstração** (já com transações de exemplo): e-mail `demo@example.com` · senha `demo1234`. Ou crie a sua conta pela tela de cadastro.
 
 > Projeto criado para estudar **NestJS**, **Prisma** e **Next.js**, com foco em **segurança**, **validação** e **testes**. Veja o roadmap no fim do README.
 
