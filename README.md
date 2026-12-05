@@ -2,7 +2,9 @@
 
 Aplicação fullstack de **controle financeiro pessoal**: o usuário faz login e registra receitas e despesas por categoria. O painel mostra o saldo do mês, os gráficos e a lista de transações, com tema claro e escuro.
 
-**🌐 Acesse online:** https://18-190-136-72.sslip.io (crie uma conta para testar)
+**🌐 Acesse online:** https://18-190-136-72.sslip.io
+
+> **Conta de demonstração** (já com transações de exemplo): e-mail `demo@example.com` · senha `COLOQUE_A_SENHA`. Ou crie a sua conta pela tela de cadastro.
 
 > Projeto criado para estudar **NestJS**, **Prisma** e **Next.js**, com foco em **segurança**, **validação** e **testes**. Veja o roadmap no fim do README.
 
