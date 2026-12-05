@@ -7,6 +7,7 @@ import axios from "axios";
 import { useRouter } from "next/navigation";
 
 import Link from "next/link";
+import { api } from "@/services/api";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -19,7 +20,7 @@ export default function LoginPage() {
     setErro(null);
 
     try {
-      const response = await axios.post("http://localhost:3001/auth/login", {
+      const response = await api.post("/auth/login", {
         email,
         password,
       });
