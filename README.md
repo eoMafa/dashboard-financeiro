@@ -61,12 +61,13 @@ dashboard-financeiro/
     └── src/
         ├── app/
         │   ├── login/             # tela de login
+        │   ├── cadastro/          # tela de cadastro
         │   └── (painel)/          # layout com menu lateral e topo
         │       ├── page.tsx       # visão geral
         │       └── transacoes/    # lista com filtro
         ├── components/            # gráficos, cards, modal e layout
         ├── hooks/                 # useAuth e useTransacoes
-        ├── lib/format.ts          # formatação de moeda e data
+        ├── lib/                   # formatação de moeda e data, nomes das categorias
         ├── types/                 # tipos compartilhados
         └── services/api.ts        # Axios + interceptor que envia o Bearer token
 ```
@@ -85,9 +86,10 @@ model User {
 model Transaction {
   id       String @id @default(uuid())
   title    String
-  amount   Float
+  amount   Decimal  @db.Decimal(10, 2)  // dinheiro sem erro de arredondamento
   type     String   // "income" | "expense"
   category String   @default("Other")
+  createdAt DateTime @default(now())
   userId   String
 }
 ```
@@ -147,24 +149,11 @@ node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 ```bash
 cd frontend
 npm install
+cp .env.example .env              # NEXT_PUBLIC_API_URL (endereço da API)
 npm run dev
 ```
 
-Crie um usuário pela API (a tela de cadastro ainda não existe no frontend):
-
-```bash
-curl -X POST http://localhost:3001/auth/register \
-  -H "Content-Type: application/json" \
-  -d '{"name":"Teste","email":"teste@exemplo.com","password":"123456"}'
-```
-
-No PowerShell (Windows):
-
-```powershell
-Invoke-RestMethod -Method Post -Uri http://localhost:3001/auth/register -ContentType "application/json" -Body '{"name":"Teste","email":"teste@exemplo.com","password":"123456"}'
-```
-
-Depois acesse `http://localhost:3000` e faça login.
+Acesse `http://localhost:3000`, crie uma conta pela tela de cadastro e faça login.
 
 ### Testes e checagens
 
